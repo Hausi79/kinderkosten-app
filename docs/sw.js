@@ -1,5 +1,5 @@
-const CACHE = "kinderkosten-shell-v3";
-const SHELL = ["./", "./style-v3.css", "./data-v3.js", "./app-v3.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"]
+const CACHE = "kinderkosten-shell-v4";
+const SHELL = ["./", "./style-v3.css", "./data-v4.js", "./app-v4.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"]
   .map(path => new URL(path, self.registration.scope).pathname);
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL.map(url => new Request(url, { cache: "reload" })))).then(() => self.skipWaiting()));

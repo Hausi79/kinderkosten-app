@@ -8,8 +8,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon-192.png">
   <link rel="stylesheet" href="./style-v3.css">
-  <script src="./data-v3.js" defer></script>
-  <script src="./app-v3.js" defer></script>
+  <script src="./data-v4.js" defer></script>
+  <script src="./app-v4.js" defer></script>
   <title>Kinderkosten</title>
 </head>
 <body>
@@ -66,11 +66,12 @@
               <label>Kategorie<select name="category_id" required></select></label>
               <label>Betrag in CHF<input name="amount" type="text" inputmode="decimal" placeholder="z. B. 250.00" required></label>
               <label>Erste / nächste Fälligkeit<input name="next_date" type="date" required></label>
+              <label>Enddatum <span class="optional">(optional, einschliesslich)</span><input name="end_date" type="date"></label>
               <label>Notiz <span class="optional">(optional)</span><input name="note" maxlength="250"></label>
               <label><input name="active" type="checkbox" checked> Aktiv</label>
               <div class="actions"><button type="submit">Vorlage speichern</button><button type="button" class="secondary cancel" data-form="recurring-form" hidden>Abbrechen</button></div>
             </form>
-            <p class="hint">Fällige Ausgaben werden beim Öffnen der App nachgetragen. Am 29., 30. oder 31. fällt der Termin in kürzeren Monaten auf den Monatsletzten. Die nächste Fälligkeit kann nach dem Erstellen nicht verändert werden; für einen anderen Termin eine neue Vorlage erstellen.</p>
+            <p class="hint">Fällige Ausgaben werden beim Öffnen der App bis einschliesslich Enddatum nachgetragen; ohne Enddatum läuft die Vorlage weiter. Bereits erfasste Ausgaben bleiben bei Änderungen erhalten. Am 29., 30. oder 31. fällt der Termin in kürzeren Monaten auf den Monatsletzten. Die nächste Fälligkeit kann nach dem Erstellen nicht verändert werden; für einen anderen Termin eine neue Vorlage erstellen.</p>
           </div>
           <div class="card"><h2>Monatliche Vorlagen</h2><div id="recurring-list" class="list"></div></div>
         </div>
