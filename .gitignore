@@ -1,0 +1,6 @@
+# Persönliche Sicherungen und lokale Daten dürfen nicht veröffentlicht werden.
+*.sqlite*
+*.db
+*.json
+!package.json
+!package-lock.json

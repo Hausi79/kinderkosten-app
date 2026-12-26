@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#315c51">
+  <meta name="description" content="Ausgaben für Kinder übersichtlich erfassen.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+  <title>Kinderkosten</title>
+</head>
+<body>
+  <header><div class="wrap header"><div><span class="eyebrow">FAMILIENFINANZEN</span><h1>Kinderkosten</h1></div><button id="install" class="secondary" hidden>App installieren</button></div></header>
+  <main class="wrap">
+    <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+    <div id="app">
+      <div class="intro"><div><h2>Deine Übersicht</h2><p>Alle Ausgaben für deine Kinder an einem Ort.</p></div></div>
+      <div class="stats">
+        <article class="card stat"><span>Gesamtausgaben</span><strong id="total">CHF 0.00</strong></article>
+        <article class="card stat"><span>Dieser Monat</span><strong id="month-total">CHF 0.00</strong></article>
+        <article class="card stat"><span>Ausgaben</span><strong id="count">0</strong></article>
+      </div>
+      <nav class="tabs" aria-label="Bereiche">
+        <button type="button" class="tab active" data-tab="expenses" aria-selected="true">Ausgaben</button>
+        <button type="button" class="tab" data-tab="children" aria-selected="false">Kinder</button>
+        <button type="button" class="tab" data-tab="categories" aria-selected="false">Kategorien</button>
+        <button type="button" class="tab" data-tab="backup" aria-selected="false">Sicherung</button>
+      </nav>
+      <section id="panel-expenses" class="panel">
+        <div class="grid">
+          <div class="card">
+            <h2 id="expense-title">Ausgabe erfassen</h2>
+            <form id="expense-form">
+              <input type="hidden" name="id">
+              <label>Kind<select name="child_id" required></select></label>
+              <label>Kategorie<select name="category_id" required></select></label>
+              <div class="form-row">
+                <label>Betrag in CHF<input name="amount" type="text" inputmode="decimal" placeholder="z. B. 25.50" required></label>
+                <label>Datum<input name="expense_date" type="date" required></label>
+              </div>
+              <label>Notiz <span class="optional">(optional)</span><input name="note" maxlength="250" placeholder="Wofür war die Ausgabe?"></label>
+              <div class="actions"><button type="submit">Speichern</button><button type="button" class="secondary cancel" data-form="expense-form" hidden>Abbrechen</button></div>
+            </form>
+            <p class="hint">Erfasse zuerst mindestens ein Kind und eine Kategorie.</p>
+          </div>
+          <div class="card">
+            <div class="section-title"><h2>Ausgaben</h2><label class="filter-label">Kind filtern<select id="filter-child"><option value="">Alle Kinder</option></select></label></div>
+            <p id="filtered-total" class="hint"></p>
+            <div id="expenses-list" class="list"></div>
+          </div>
+        </div>
+        <div class="card breakdown"><h2>Nach Kategorie</h2><div id="breakdown" class="list"></div></div>
+      </section>
+      <section id="panel-children" class="panel" hidden>
+        <div class="grid"><div class="card"><h2 id="child-title">Kind erfassen</h2>
+          <form id="child-form"><input type="hidden" name="id"><label>Name<input name="name" maxlength="100" required></label><label>Geburtsdatum<input name="birth_date" type="date" required></label><div class="actions"><button>Speichern</button><button type="button" class="secondary cancel" data-form="child-form" hidden>Abbrechen</button></div></form>
+        </div><div class="card"><h2>Kinder</h2><div id="children-list" class="list"></div></div></div>
+      </section>
+      <section id="panel-categories" class="panel" hidden>
+        <div class="grid"><div class="card"><h2 id="category-title">Kategorie erfassen</h2>
+          <form id="category-form"><input type="hidden" name="id"><label>Name<input name="name" maxlength="100" placeholder="z. B. Kleidung" required></label><div class="actions"><button>Speichern</button><button type="button" class="secondary cancel" data-form="category-form" hidden>Abbrechen</button></div></form>
+        </div><div class="card"><h2>Kategorien</h2><div id="categories-list" class="list"></div></div></div>
+      </section>
+      <section id="panel-backup" class="panel" hidden>
+        <div class="card">
+          <h2>Daten sichern und übertragen</h2>
+          <p>Alle Kinder, Kategorien und Ausgaben werden als JSON-Datei exportiert. Die Datei enthält persönliche Daten im Klartext: Bewahre sie geschützt auf und teile sie nur bewusst.</p>
+          <div class="actions"><button id="export" type="button">Alle Daten exportieren</button><button id="import-button" class="secondary" type="button">Sicherung importieren</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
+          <p>Beim Import werden die bestehenden Daten nach deiner Bestätigung vollständig ersetzt. Es findet keine automatische Synchronisierung statt.</p>
+          <p class="hint">Browserdaten können durch Geräteverlust, Deinstallation oder Löschen von Website-Daten verloren gehen. Erstelle regelmässig eine Sicherung.</p>
+        </div>
+      </section>
+      <p class="footer">Die Daten bleiben auf diesem Gerät und sind nicht automatisch mit anderen Geräten synchronisiert. Sichere sie regelmässig über Export.</p>
+    </div>
+  </main>
+</body>
+</html>
